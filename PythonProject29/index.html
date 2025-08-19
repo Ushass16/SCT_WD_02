@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stopwatch Web Application</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Interactive stopwatch with start, pause, reset, and lap features." />
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="title">⏱️ Stopwatch</h1>
+    <p class="subtitle">Start • Pause • Reset • Laps</p>
+  </header>
+
+  <main class="container">
+    <section class="watch-card" aria-label="Stopwatch">
+      <div class="time" id="time" aria-live="polite" aria-atomic="true">
+        00:00.000
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="startPauseBtn" aria-pressed="false">Start</button>
+        <button class="btn" id="lapBtn" disabled>Lap</button>
+        <button class="btn danger" id="resetBtn" disabled>Reset</button>
+      </div>
+
+      <div class="helper">
+        <span class="kbd">Space</span> start/pause •
+        <span class="kbd">L</span> lap •
+        <span class="kbd">R</span> reset •
+        <span class="kbd">C</span> clear laps
+      </div>
+    </section>
+
+    <section class="laps-card" aria-label="Lap times">
+      <div class="laps-header">
+        <h2>Laps</h2>
+        <div class="lap-actions">
+          <button class="btn ghost" id="exportBtn" title="Export laps as CSV" disabled>Export CSV</button>
+          <button class="btn ghost" id="clearLapsBtn" title="Clear all laps" disabled>Clear</button>
+        </div>
+      </div>
+
+      <ul id="laps" class="laps" aria-live="polite"></ul>
+      <p id="noLaps" class="muted">No laps yet.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Built with HTML • CSS • JavaScript</small>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
